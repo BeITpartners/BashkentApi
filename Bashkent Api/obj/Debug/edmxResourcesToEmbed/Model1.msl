@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="BASKENTModelStoreContainer" CdmEntityContainer="BASKENTEntities">
+    <EntitySetMapping Name="BT_PM_ISHYERI_CARI_BAQLANTISI">
+      <EntityTypeMapping TypeName="BASKENTModel.BT_PM_ISHYERI_CARI_BAQLANTISI">
+        <MappingFragment StoreEntitySet="BT_PM_ISHYERI_CARI_BAQLANTISI">
+          <ScalarProperty Name="CARI_KODU" ColumnName="CARI_KODU" />
+          <ScalarProperty Name="ISH_YERI_NO" ColumnName="ISH_YERI_NO" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="BT_PM_RESEPTLER" FunctionName="BASKENTModel.Store.BT_PM_RESEPTLER">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="BASKENTModel.BT_PM_RESEPTLER_Result">
+          <ScalarProperty Name="MEHSUL_KODU" ColumnName="MEHSUL_KODU" />
+          <ScalarProperty Name="MEHSUL_ADI" ColumnName="MEHSUL_ADI" />
+          <ScalarProperty Name="QPRODAMNT" ColumnName="QPRODAMNT" />
+          <ScalarProperty Name="XAMMAL_KODU" ColumnName="XAMMAL_KODU" />
+          <ScalarProperty Name="XAMMAL_ADI" ColumnName="XAMMAL_ADI" />
+          <ScalarProperty Name="VAHID_XAMMAL" ColumnName="VAHID_XAMMAL" />
+          <ScalarProperty Name="MIGDAR" ColumnName="MIGDAR" />
+          <ScalarProperty Name="VAHID_MEHSUL" ColumnName="VAHID_MEHSUL" />
+          <ScalarProperty Name="UOMREF_MEHSUL" ColumnName="UOMREF_MEHSUL" />
+          <ScalarProperty Name="ANBAR_NO" ColumnName="ANBAR_NO" />
+          <ScalarProperty Name="ISTEHSAL_MIGDARI" ColumnName="ISTEHSAL_MIGDARI" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="BT_PM_SATISHLAR_LOGO">
+      <EntityTypeMapping TypeName="BASKENTModel.BT_PM_SATISHLAR_LOGO">
+        <MappingFragment StoreEntitySet="BT_PM_SATISHLAR_LOGO">
+          <ScalarProperty Name="UOMREF" ColumnName="UOMREF" />
+          <ScalarProperty Name="VAHID" ColumnName="VAHID" />
+          <ScalarProperty Name="MIGDAR" ColumnName="MIGDAR" />
+          <ScalarProperty Name="SOURCEINDEX" ColumnName="SOURCEINDEX" />
+          <ScalarProperty Name="DATE_" ColumnName="DATE_" />
+          <ScalarProperty Name="TRCODE" ColumnName="TRCODE" />
+          <ScalarProperty Name="CODE" ColumnName="CODE" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

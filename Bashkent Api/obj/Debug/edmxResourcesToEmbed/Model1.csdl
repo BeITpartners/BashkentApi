@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BASKENTModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="BASKENTEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="BT_PM_ISHYERI_CARI_BAQLANTISI" EntityType="BASKENTModel.BT_PM_ISHYERI_CARI_BAQLANTISI" />
+    <FunctionImport Name="BT_PM_RESEPTLER" IsComposable="true" ReturnType="Collection(BASKENTModel.BT_PM_RESEPTLER_Result)">
+      <Parameter Name="WAREHOUSE" Mode="In" Type="Int32" />
+      <Parameter Name="AMOUNT" Mode="In" Type="Double" />
+      <Parameter Name="ITEMS_CODE" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="BT_PM_SATISHLAR_LOGO" EntityType="BASKENTModel.BT_PM_SATISHLAR_LOGO" />
+  </EntityContainer>
+  <EntityType Name="BT_PM_ISHYERI_CARI_BAQLANTISI">
+    <Key>
+      <PropertyRef Name="ISH_YERI_NO" />
+    </Key>
+    <Property Name="ISH_YERI_NO" Type="Int32" Nullable="false" />
+    <Property Name="CARI_KODU" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+  </EntityType>
+  <ComplexType Name="BT_PM_RESEPTLER_Result">
+    <Property Type="String" Name="MEHSUL_KODU" Nullable="true" MaxLength="25" />
+    <Property Type="String" Name="MEHSUL_ADI" Nullable="true" MaxLength="51" />
+    <Property Type="Double" Name="QPRODAMNT" Nullable="true" />
+    <Property Type="String" Name="XAMMAL_KODU" Nullable="true" MaxLength="25" />
+    <Property Type="String" Name="XAMMAL_ADI" Nullable="true" MaxLength="51" />
+    <Property Type="String" Name="VAHID_XAMMAL" Nullable="true" MaxLength="11" />
+    <Property Type="Double" Name="MIGDAR" Nullable="true" />
+    <Property Type="String" Name="VAHID_MEHSUL" Nullable="true" MaxLength="11" />
+    <Property Type="Int32" Name="UOMREF_MEHSUL" Nullable="false" />
+    <Property Type="Int32" Name="ANBAR_NO" Nullable="true" />
+    <Property Type="Double" Name="ISTEHSAL_MIGDARI" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="BT_PM_SATISHLAR_LOGO">
+    <Key>
+      <PropertyRef Name="UOMREF" />
+    </Key>
+    <Property Name="CODE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+    <Property Name="TRCODE" Type="Int16" />
+    <Property Name="DATE_" Type="DateTime" Precision="3" />
+    <Property Name="SOURCEINDEX" Type="Int16" />
+    <Property Name="MIGDAR" Type="Double" />
+    <Property Name="VAHID" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+    <Property Name="UOMREF" Type="Int32" Nullable="false" />
+  </EntityType>
+</Schema>

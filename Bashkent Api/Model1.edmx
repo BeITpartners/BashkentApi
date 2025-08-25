@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BASKENTModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BT_PM_ISHYERI_CARI_BAQLANTISI">
+          <Key>
+            <PropertyRef Name="ISH_YERI_NO" />
+          </Key>
+          <Property Name="ISH_YERI_NO" Type="int" Nullable="false" />
+          <Property Name="CARI_KODU" Type="varchar" MaxLength="30" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BASKENT.dbo.BT_PM_SATISHLAR_LOGO' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="BT_PM_SATISHLAR_LOGO">
+          <Key>
+            <PropertyRef Name="UOMREF" />
+          </Key>
+          <Property Name="CODE" Type="varchar" MaxLength="25" />
+          <Property Name="TRCODE" Type="smallint" />
+          <Property Name="DATE_" Type="datetime" />
+          <Property Name="SOURCEINDEX" Type="smallint" />
+          <Property Name="MIGDAR" Type="float" />
+          <Property Name="VAHID" Type="varchar" MaxLength="11" />
+          <Property Name="UOMREF" Type="int" Nullable="false" />
+        </EntityType>
+        <Function Name="BT_PM_RESEPTLER" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="WAREHOUSE" Type="int" Mode="In" />
+          <Parameter Name="AMOUNT" Type="float" Mode="In" />
+          <Parameter Name="ITEMS_CODE" Type="varchar" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="MEHSUL_KODU" Type="varchar" MaxLength="25" />
+                <Property Name="MEHSUL_ADI" Type="varchar" MaxLength="51" />
+                <Property Name="QPRODAMNT" Type="float" />
+                <Property Name="XAMMAL_KODU" Type="varchar" MaxLength="25" />
+                <Property Name="XAMMAL_ADI" Type="varchar" MaxLength="51" />
+                <Property Name="VAHID_XAMMAL" Type="varchar" MaxLength="11" />
+                <Property Name="MIGDAR" Type="float" />
+                <Property Name="VAHID_MEHSUL" Type="varchar" MaxLength="11" />
+                <Property Name="UOMREF_MEHSUL" Type="int" Nullable="false" />
+                <Property Name="ANBAR_NO" Type="int" />
+                <Property Name="ISTEHSAL_MIGDARI" Type="float" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <EntityContainer Name="BASKENTModelStoreContainer">
+          <EntitySet Name="BT_PM_ISHYERI_CARI_BAQLANTISI" EntityType="Self.BT_PM_ISHYERI_CARI_BAQLANTISI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BT_PM_SATISHLAR_LOGO" EntityType="Self.BT_PM_SATISHLAR_LOGO" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [BT_PM_SATISHLAR_LOGO].[CODE] AS [CODE], 
+    [BT_PM_SATISHLAR_LOGO].[TRCODE] AS [TRCODE], 
+    [BT_PM_SATISHLAR_LOGO].[DATE_] AS [DATE_], 
+    [BT_PM_SATISHLAR_LOGO].[SOURCEINDEX] AS [SOURCEINDEX], 
+    [BT_PM_SATISHLAR_LOGO].[MIGDAR] AS [MIGDAR], 
+    [BT_PM_SATISHLAR_LOGO].[VAHID] AS [VAHID], 
+    [BT_PM_SATISHLAR_LOGO].[UOMREF] AS [UOMREF]
+    FROM [dbo].[BT_PM_SATISHLAR_LOGO] AS [BT_PM_SATISHLAR_LOGO]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BASKENTModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BASKENTEntities" annotation:LazyLoadingEnabled="true" >
+          <EntitySet Name="BT_PM_ISHYERI_CARI_BAQLANTISI" EntityType="BASKENTModel.BT_PM_ISHYERI_CARI_BAQLANTISI" />
+          <FunctionImport Name="BT_PM_RESEPTLER" IsComposable="true" ReturnType="Collection(BASKENTModel.BT_PM_RESEPTLER_Result)">
+            <Parameter Name="WAREHOUSE" Mode="In" Type="Int32" />
+            <Parameter Name="AMOUNT" Mode="In" Type="Double" />
+            <Parameter Name="ITEMS_CODE" Mode="In" Type="String" />
+          </FunctionImport>
+          <EntitySet Name="BT_PM_SATISHLAR_LOGO" EntityType="BASKENTModel.BT_PM_SATISHLAR_LOGO" />
+        </EntityContainer>
+        <EntityType Name="BT_PM_ISHYERI_CARI_BAQLANTISI">
+          <Key>
+            <PropertyRef Name="ISH_YERI_NO" />
+          </Key>
+          <Property Name="ISH_YERI_NO" Type="Int32" Nullable="false" />
+          <Property Name="CARI_KODU" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <ComplexType Name="BT_PM_RESEPTLER_Result">
+          <Property Type="String" Name="MEHSUL_KODU" Nullable="true" MaxLength="25" />
+          <Property Type="String" Name="MEHSUL_ADI" Nullable="true" MaxLength="51" />
+          <Property Type="Double" Name="QPRODAMNT" Nullable="true" />
+          <Property Type="String" Name="XAMMAL_KODU" Nullable="true" MaxLength="25" />
+          <Property Type="String" Name="XAMMAL_ADI" Nullable="true" MaxLength="51" />
+          <Property Type="String" Name="VAHID_XAMMAL" Nullable="true" MaxLength="11" />
+          <Property Type="Double" Name="MIGDAR" Nullable="true" />
+          <Property Type="String" Name="VAHID_MEHSUL" Nullable="true" MaxLength="11" />
+          <Property Type="Int32" Name="UOMREF_MEHSUL" Nullable="false" />
+          <Property Type="Int32" Name="ANBAR_NO" Nullable="true" />
+          <Property Type="Double" Name="ISTEHSAL_MIGDARI" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="BT_PM_SATISHLAR_LOGO">
+          <Key>
+            <PropertyRef Name="UOMREF" />
+          </Key>
+          <Property Name="CODE" Type="String" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Name="TRCODE" Type="Int16" />
+          <Property Name="DATE_" Type="DateTime" Precision="3" />
+          <Property Name="SOURCEINDEX" Type="Int16" />
+          <Property Name="MIGDAR" Type="Double" />
+          <Property Name="VAHID" Type="String" MaxLength="11" FixedLength="false" Unicode="false" />
+          <Property Name="UOMREF" Type="Int32" Nullable="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BASKENTModelStoreContainer" CdmEntityContainer="BASKENTEntities" >
+          <EntitySetMapping Name="BT_PM_ISHYERI_CARI_BAQLANTISI">
+            <EntityTypeMapping TypeName="BASKENTModel.BT_PM_ISHYERI_CARI_BAQLANTISI">
+              <MappingFragment StoreEntitySet="BT_PM_ISHYERI_CARI_BAQLANTISI">
+                <ScalarProperty Name="CARI_KODU" ColumnName="CARI_KODU" />
+                <ScalarProperty Name="ISH_YERI_NO" ColumnName="ISH_YERI_NO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="BT_PM_RESEPTLER" FunctionName="BASKENTModel.Store.BT_PM_RESEPTLER">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BASKENTModel.BT_PM_RESEPTLER_Result">
+                <ScalarProperty Name="MEHSUL_KODU" ColumnName="MEHSUL_KODU" />
+                <ScalarProperty Name="MEHSUL_ADI" ColumnName="MEHSUL_ADI" />
+                <ScalarProperty Name="QPRODAMNT" ColumnName="QPRODAMNT" />
+                <ScalarProperty Name="XAMMAL_KODU" ColumnName="XAMMAL_KODU" />
+                <ScalarProperty Name="XAMMAL_ADI" ColumnName="XAMMAL_ADI" />
+                <ScalarProperty Name="VAHID_XAMMAL" ColumnName="VAHID_XAMMAL" />
+                <ScalarProperty Name="MIGDAR" ColumnName="MIGDAR" />
+                <ScalarProperty Name="VAHID_MEHSUL" ColumnName="VAHID_MEHSUL" />
+                <ScalarProperty Name="UOMREF_MEHSUL" ColumnName="UOMREF_MEHSUL" />
+                <ScalarProperty Name="ANBAR_NO" ColumnName="ANBAR_NO" />
+                <ScalarProperty Name="ISTEHSAL_MIGDARI" ColumnName="ISTEHSAL_MIGDARI" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="BT_PM_SATISHLAR_LOGO">
+            <EntityTypeMapping TypeName="BASKENTModel.BT_PM_SATISHLAR_LOGO">
+              <MappingFragment StoreEntitySet="BT_PM_SATISHLAR_LOGO">
+                <ScalarProperty Name="UOMREF" ColumnName="UOMREF" />
+                <ScalarProperty Name="VAHID" ColumnName="VAHID" />
+                <ScalarProperty Name="MIGDAR" ColumnName="MIGDAR" />
+                <ScalarProperty Name="SOURCEINDEX" ColumnName="SOURCEINDEX" />
+                <ScalarProperty Name="DATE_" ColumnName="DATE_" />
+                <ScalarProperty Name="TRCODE" ColumnName="TRCODE" />
+                <ScalarProperty Name="CODE" ColumnName="CODE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

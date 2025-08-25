@@ -1,0 +1,5 @@
+﻿2025-07-16 11:14:16 - Log test - 7/16/2025 11:14:16 AM
+2025-07-16 11:18:37 - İş yeri tapılmadı: 12 | ERROR: Bashkent_Api.Models.ResponseModel
+2025-07-21 14:29:58 - MASTER_CODE: 152.01.032 | ERROR: DBError(8) - Kayýt veritabanýna aktarýlamadý. - Cannot insert duplicate key row in object 'dbo.LG_005_01_QPRODUCT' with unique index 'I005_01_QPRODUCT_I3'. The duplicate key value is (3047).
+2025-07-21 17:58:42 - MASTER_CODE: 152.01.032 | ERROR: DBError(8) - Kayýt veritabanýna aktarýlamadý. - Cannot insert duplicate key row in object 'dbo.LG_005_01_QPRODUCT' with unique index 'I005_01_QPRODUCT_I3'. The duplicate key value is (3047).
+2025-07-21 18:08:01 - MASTER_CODE: 152.01.032 | ERROR: DBError(8) - Kayýt veritabanýna aktarýlamadý. - Cannot insert duplicate key row in object 'dbo.LG_005_01_QPRODUCT' with unique index 'I005_01_QPRODUCT_I3'. The duplicate key value is (3047).

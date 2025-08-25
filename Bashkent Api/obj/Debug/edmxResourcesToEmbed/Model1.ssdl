@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BASKENTModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="BT_PM_ISHYERI_CARI_BAQLANTISI">
+    <Key>
+      <PropertyRef Name="ISH_YERI_NO" />
+    </Key>
+    <Property Name="ISH_YERI_NO" Type="int" Nullable="false" />
+    <Property Name="CARI_KODU" Type="varchar" MaxLength="30" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'BASKENT.dbo.BT_PM_SATISHLAR_LOGO' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="BT_PM_SATISHLAR_LOGO">
+    <Key>
+      <PropertyRef Name="UOMREF" />
+    </Key>
+    <Property Name="CODE" Type="varchar" MaxLength="25" />
+    <Property Name="TRCODE" Type="smallint" />
+    <Property Name="DATE_" Type="datetime" />
+    <Property Name="SOURCEINDEX" Type="smallint" />
+    <Property Name="MIGDAR" Type="float" />
+    <Property Name="VAHID" Type="varchar" MaxLength="11" />
+    <Property Name="UOMREF" Type="int" Nullable="false" />
+  </EntityType>
+  <Function Name="BT_PM_RESEPTLER" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="WAREHOUSE" Type="int" Mode="In" />
+    <Parameter Name="AMOUNT" Type="float" Mode="In" />
+    <Parameter Name="ITEMS_CODE" Type="varchar" Mode="In" />
+    <ReturnType>
+      <CollectionType>
+        <RowType>
+          <Property Name="MEHSUL_KODU" Type="varchar" MaxLength="25" />
+          <Property Name="MEHSUL_ADI" Type="varchar" MaxLength="51" />
+          <Property Name="QPRODAMNT" Type="float" />
+          <Property Name="XAMMAL_KODU" Type="varchar" MaxLength="25" />
+          <Property Name="XAMMAL_ADI" Type="varchar" MaxLength="51" />
+          <Property Name="VAHID_XAMMAL" Type="varchar" MaxLength="11" />
+          <Property Name="MIGDAR" Type="float" />
+          <Property Name="VAHID_MEHSUL" Type="varchar" MaxLength="11" />
+          <Property Name="UOMREF_MEHSUL" Type="int" Nullable="false" />
+          <Property Name="ANBAR_NO" Type="int" />
+          <Property Name="ISTEHSAL_MIGDARI" Type="float" />
+        </RowType>
+      </CollectionType>
+    </ReturnType>
+  </Function>
+  <EntityContainer Name="BASKENTModelStoreContainer">
+    <EntitySet Name="BT_PM_ISHYERI_CARI_BAQLANTISI" EntityType="Self.BT_PM_ISHYERI_CARI_BAQLANTISI" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BT_PM_SATISHLAR_LOGO" EntityType="Self.BT_PM_SATISHLAR_LOGO" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [BT_PM_SATISHLAR_LOGO].[CODE] AS [CODE], 
+    [BT_PM_SATISHLAR_LOGO].[TRCODE] AS [TRCODE], 
+    [BT_PM_SATISHLAR_LOGO].[DATE_] AS [DATE_], 
+    [BT_PM_SATISHLAR_LOGO].[SOURCEINDEX] AS [SOURCEINDEX], 
+    [BT_PM_SATISHLAR_LOGO].[MIGDAR] AS [MIGDAR], 
+    [BT_PM_SATISHLAR_LOGO].[VAHID] AS [VAHID], 
+    [BT_PM_SATISHLAR_LOGO].[UOMREF] AS [UOMREF]
+    FROM [dbo].[BT_PM_SATISHLAR_LOGO] AS [BT_PM_SATISHLAR_LOGO]</DefiningQuery>
+    </EntitySet>
+  </EntityContainer>
+</Schema>
